@@ -8,3 +8,9 @@
 04/lab4_new.md
 04/lab4_new.pdf
 04/lab4-figure-8-1.jpeg
+
+**/**/bin/
+
+**/**/obj/
+
+.idea/
