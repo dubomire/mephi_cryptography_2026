@@ -104,7 +104,7 @@ public class RsaCipherTests
     [Fact]
     public void Encrypt_SymbolAboveN_Throws()
     {
-        // 'А' имеет Unicode-код 1040 ≥ n = 1000 — символ не помещается в блок.
+        // 'А' имеет Unicode-код 1040 ≥ n = 1000 - символ не помещается в блок.
         Assert.Throws<ArgumentException>(() => RsaCipher.Encrypt("А", E, 1000));
     }
 }

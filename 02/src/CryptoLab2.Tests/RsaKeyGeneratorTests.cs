@@ -33,7 +33,7 @@ public class RsaKeyGeneratorTests
     {
         var keys = RsaKeyGenerator.Generate(241, 307);
 
-        // Все e' < e не взаимно просты с φ(n), а само e — взаимно просто.
+        // Все e' < e не взаимно просты с φ(n), а само e - взаимно просто.
         Assert.Equal(1, RsaKeyGenerator.Gcd(keys.E, keys.Phi));
         for (var x = 2L; x < keys.E; x++)
             Assert.NotEqual(1, RsaKeyGenerator.Gcd(x, keys.Phi));
@@ -67,8 +67,8 @@ public class RsaKeyGeneratorTests
     [InlineData(1, false)]
     [InlineData(0, false)]
     [InlineData(9, false)]
-    [InlineData(437, false)] // 19·23 — составное
-    [InlineData(73987, false)] // 241·307 — составное (n = p·q)
+    [InlineData(437, false)] // 19·23 - составное
+    [InlineData(73987, false)] // 241·307 - составное (n = p·q)
     public void IsPrime_WorksAsExpected(long n, bool expected)
     {
         Assert.Equal(expected, RsaKeyGenerator.IsPrime(n));
@@ -77,7 +77,7 @@ public class RsaKeyGeneratorTests
     [Fact]
     public void IsPrime_ModulusOfVariant_IsComposite()
     {
-        // n = p·q составное — на этом основана стойкость RSA.
+        // n = p·q составное - на этом основана стойкость RSA.
         Assert.False(RsaKeyGenerator.IsPrime(241L * 307L));
     }
 

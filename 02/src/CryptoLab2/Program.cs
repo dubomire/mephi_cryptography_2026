@@ -24,14 +24,14 @@ if (args.Length > 0)
 }
 else
 {
-    Console.Write("Введите текст для шифрования (Enter — использовать текст по умолчанию): ");
+    Console.Write("Введите текст для шифрования (Enter - использовать текст по умолчанию): ");
     var input = Console.ReadLine();
     text = string.IsNullOrWhiteSpace(input) ? defaultText : input;
 }
 
 try
 {
-    // 1. Генерация ключей на основе p и q (e — минимально возможное, d — по расширенному Евклиду).
+    // 1. Генерация ключей на основе p и q (e - минимально возможное, d - по расширенному Евклиду).
     var keys = RsaKeyGenerator.Generate(p, q);
 
     // 2. Проверка взаимной простоты e и φ(n) (задание п. 4).

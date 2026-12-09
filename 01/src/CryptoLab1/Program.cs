@@ -21,7 +21,7 @@ if (args.Length > 0)
 }
 else
 {
-    Console.Write("Введите текст для шифрования (Enter — использовать текст по умолчанию): ");
+    Console.Write("Введите текст для шифрования (Enter - использовать текст по умолчанию): ");
     var input = Console.ReadLine();
     text = string.IsNullOrWhiteSpace(input) ? defaultText : input;
 }
