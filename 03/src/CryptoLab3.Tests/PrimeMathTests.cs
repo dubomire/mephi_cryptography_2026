@@ -16,7 +16,7 @@ public class PrimeMathTests
     [InlineData(997)]
     public void IsProbablyPrime_RecognizesPrimes(long value)
     {
-        Assert.True(PrimeMath.IsProbablyPrime(value, 40), $"{value} — простое");
+        Assert.True(PrimeMath.IsProbablyPrime(value, 40), $"{value} - простое");
     }
 
     [Theory]
@@ -28,7 +28,7 @@ public class PrimeMathTests
     [InlineData(561)] // число Кармайкла
     public void IsProbablyPrime_RejectsComposites(long value)
     {
-        Assert.False(PrimeMath.IsProbablyPrime(value, 40), $"{value} — составное");
+        Assert.False(PrimeMath.IsProbablyPrime(value, 40), $"{value} - составное");
     }
 
     [Fact]

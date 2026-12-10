@@ -10,11 +10,11 @@ public class GostParametersTests
     {
         var p = GostParameters.Generate();
 
-        // p, q — простые
+        // p, q - простые
         Assert.True(PrimeMath.IsProbablyPrime(p.P));
         Assert.True(PrimeMath.IsProbablyPrime(p.Q));
 
-        // q — делитель p−1
+        // q - делитель p−1
         Assert.True((p.P - 1) % p.Q == 0);
 
         // q ∈ [2²⁵⁴, 2²⁵⁶)

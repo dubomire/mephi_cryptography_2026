@@ -4,7 +4,7 @@ namespace CryptoLab3;
 
 /// <summary>
 /// Пара ключей ЭП ГОСТ Р34.10-94:
-/// X — секретный ключ (1 &lt; X &lt; q), Y = a^X mod p — открытый ключ.
+/// X - секретный ключ (1 &lt; X &lt; q), Y = a^X mod p - открытый ключ.
 /// </summary>
 public sealed record GostKeys(BigInteger X, BigInteger Y)
 {
