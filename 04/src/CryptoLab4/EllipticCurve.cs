@@ -117,4 +117,31 @@ public sealed class EllipticCurve
     /// <summary>λ = числитель · знаменатель⁻¹ (mod p) — деление заменяется умножением на обратный элемент.</summary>
     private long ModLambda(long numerator, long denominator)
         => Mod(numerator * Inverse(denominator), P);
+
+    /// <summary>
+    /// Умножение точки на число [m]P — последовательность сложений и удвоений
+    /// (алгоритм «двоичная лестница», MSB-first, из задания): при m = (m_t … m₁)₂:
+    /// Q = O; для i = t … 1: Q = [2]Q; если mᵢ = 1, то Q = Q + P.
+    /// Требуется не более t удвоений и t сложений.
+    /// </summary>
+    public EllipticCurvePoint Multiply(EllipticCurvePoint point, long scalar)
+    {
+        if (scalar < 0)
+            throw new ArgumentOutOfRangeException(nameof(scalar), "Скаляр должен быть неотрицательным.");
+
+        if (scalar == 0)
+            return EllipticCurvePoint.Infinity;
+
+        var bits = Convert.ToString(scalar, 2); // m = (m_t … m₁)₂, старшие биты первыми
+        var result = EllipticCurvePoint.Infinity;
+
+        foreach (var bit in bits)
+        {
+            result = Double(result);            // Q = [2]Q
+            if (bit == '1')
+                result = Add(result, point);    // если mᵢ = 1: Q = Q + P
+        }
+
+        return result;
+    }
 }
