@@ -114,13 +114,13 @@ public sealed class EllipticCurve
         return new EllipticCurvePoint(x3, y3, false);
     }
 
-    /// <summary>λ = числитель · знаменатель⁻¹ (mod p) — деление заменяется умножением на обратный элемент.</summary>
+    /// <summary>λ = числитель · знаменатель⁻¹ (mod p) - деление заменяется умножением на обратный элемент.</summary>
     private long ModLambda(long numerator, long denominator)
         => Mod(numerator * Inverse(denominator), P);
 
     /// <summary>
-    /// Умножение точки на число [m]P — последовательность сложений и удвоений
-    /// (алгоритм «двоичная лестница», MSB-first, из задания): при m = (m_t … m₁)₂:
+    /// Умножение точки на число [m]P - последовательность сложений и удвоений
+    /// (алгоритм "двоичная лестница", MSB-first, из задания): при m = (m_t … m₁)₂:
     /// Q = O; для i = t … 1: Q = [2]Q; если mᵢ = 1, то Q = Q + P.
     /// Требуется не более t удвоений и t сложений.
     /// </summary>

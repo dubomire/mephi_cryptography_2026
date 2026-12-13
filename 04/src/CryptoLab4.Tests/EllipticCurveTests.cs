@@ -7,9 +7,9 @@ public class EllipticCurveTests
     // ---------- Обратный элемент по модулю -------------
 
     [Theory]
-    [InlineData(6, 7, 6)]    // 6·6 = 36 ≡ 1 (mod 7) — пример из задания
+    [InlineData(6, 7, 6)]    // 6·6 = 36 ≡ 1 (mod 7) - пример из задания
     [InlineData(5, 7, 3)]    // 5·3 = 15 ≡ 1 (mod 7)
-    [InlineData(7, 20, 3)]   // 7·3 = 21 ≡ 1 (mod 20) — пример из задания
+    [InlineData(7, 20, 3)]   // 7·3 = 21 ≡ 1 (mod 20) - пример из задания
     [InlineData(12, 97, 89)] // 12·89 = 1068 ≡ 1 (mod 97)
     public void ModInverse_ProducesInverse(long x, long modulus, long expected)
     {
@@ -54,10 +54,10 @@ public class EllipticCurveTests
     // ---------- Принадлежность точки кривой -------------
 
     [Theory]
-    [InlineData(2, 3, 97, 3, 6)]   // вариант № 9: G(3, 6) — на кривой
-    [InlineData(2, 6, 7, 5, 1)]    // пример задания: (5, 1) — на кривой
-    [InlineData(2, 6, 7, 4, 6)]    // (4, 6) — на кривой
-    [InlineData(2, 6, 7, 2, 5)]    // (2, 5) — результат сложения из примера
+    [InlineData(2, 3, 97, 3, 6)]   // вариант № 9: G(3, 6) - на кривой
+    [InlineData(2, 6, 7, 5, 1)]    // пример задания: (5, 1) - на кривой
+    [InlineData(2, 6, 7, 4, 6)]    // (4, 6) - на кривой
+    [InlineData(2, 6, 7, 2, 5)]    // (2, 5) - результат сложения из примера
     public void ContainsPoint_PointsOnCurve(long a, long b, long p, long x, long y)
     {
         var curve = new EllipticCurve(a, b, p);
@@ -115,7 +115,7 @@ public class EllipticCurveTests
     [Fact]
     public void Double_G_OnVariant9()
     {
-        // E97(2,3): [2](3,6) = (80, 10) — вычислено вручную
+        // E97(2,3): [2](3,6) = (80, 10) - вычислено вручную
         var curve = new EllipticCurve(2, 3, 97);
         var p = new EllipticCurvePoint(3, 6, false);
         var twice = curve.Double(p);

@@ -7,7 +7,7 @@ public class EllipticCurveMultiplyTests
     private static readonly EllipticCurve Curve = new(2, 3, 97);   // вариант № 9
     private static readonly EllipticCurvePoint G = new(3, 6, false);
 
-    /// <summary>Наивное умножение повторным сложением — независимая проверка.</summary>
+    /// <summary>Наивное умножение повторным сложением - независимая проверка.</summary>
     private static EllipticCurvePoint NaiveMultiply(EllipticCurve curve, EllipticCurvePoint p, long m)
     {
         var q = EllipticCurvePoint.Infinity;
@@ -46,7 +46,7 @@ public class EllipticCurveMultiplyTests
     [InlineData(6)]
     [InlineData(12)]
     [InlineData(17)]
-    [InlineData(29)] // 29 = (11101)₂ — контрольный пример алгоритма из задания
+    [InlineData(29)] // 29 = (11101)₂ - контрольный пример алгоритма из задания
     public void Multiply_AgreesWithNaiveAddition(long scalar)
     {
         Assert.Equal(NaiveMultiply(Curve, G, scalar), Curve.Multiply(G, scalar));
